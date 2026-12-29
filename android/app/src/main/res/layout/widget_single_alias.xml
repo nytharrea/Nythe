@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_focus_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_widget_amoled_card"
+    android:padding="13dp">
+
+    <!-- Locked / Signed-Out / Empty State -->
+    <LinearLayout
+        android:id="@+id/widget_focus_state_box"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_widget_amoled_well"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="12dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/widget_focus_state_icon"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:contentDescription="Status"
+            android:src="@drawable/ic_widget_lock"
+            android:tint="#60A5FA" />
+
+        <TextView
+            android:id="@+id/widget_focus_state_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:text="Focus Alias Locked"
+            android:textColor="#F3F6FC"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widget_focus_state_sub"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:gravity="center"
+            android:text="Tap to unlock Nythe"
+            android:textColor="#96A0B4"
+            android:textSize="10.5sp" />
+    </LinearLayout>
+
+    <!-- Single Alias Focus Airlock Keycard -->
+    <LinearLayout
+        android:id="@+id/widget_focus_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="visible">
+
+        <ImageView
+            android:id="@+id/widget_focus_spine"
+            android:layout_width="4dp"
+            android:layout_height="match_parent"
+            android:layout_marginVertical="2dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/bg_widget_spine_emerald"
+            android:contentDescription="Alias status" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="vertical">
+
+            <!-- Title + Status Badge + Config -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/widget_focus_identity"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/widget_focus_title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="Shopping"
+                        android:textColor="#F3F6FC"
+                        android:textSize="13.5sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/widget_focus_email"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:fontFamily="monospace"
+                        android:maxLines="1"
+                        android:text="orders.prime55@mailx.net"
+                        android:textColor="#60A5FA"
+                        android:textSize="11.5sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/widget_focus_status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_widget_badge_emerald"
+                    android:maxLines="1"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="3dp"
+                    android:text="Active"
+                    android:textColor="#34D399"
+                    android:textSize="10.5sp"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:id="@+id/widget_focus_config"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginStart="5dp"
+                    android:background="@drawable/bg_widget_amoled_pill_btn"
+                    android:contentDescription="Choose alias"
+                    android:padding="5dp"
+                    android:src="@drawable/ic_widget_tune"
+                    android:tint="#96A0B4" />
+            </LinearLayout>
+
+            <!-- Traffic Row + Ratio Bar -->
+            <LinearLayout
+                android:id="@+id/widget_focus_telemetry"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="9dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/widget_focus_fwd"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:maxLines="1"
+                    android:text="↗ 0"
+                    android:textColor="#34D399"
+                    android:textSize="11.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/widget_focus_blk"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:fontFamily="monospace"
+                    android:maxLines="1"
+                    android:text="⊘ 0"
+                    android:textColor="#FBBF24"
+                    android:textSize="11.5sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <ImageView
+                    android:id="@+id/widget_focus_ratio"
+                    android:layout_width="86dp"
+                    android:layout_height="6dp"
+                    android:contentDescription="Delivery ratio"
+                    android:scaleType="fitXY" />
+            </LinearLayout>
+
+            <!-- Boxvi 2-Button Action Strip -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="35dp"
+                android:layout_marginTop="9dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/widget_focus_copy"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_widget_boxvi_active_left"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="Copy Address"
+                    android:textColor="#090C12"
+                    android:textSize="11.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/widget_focus_pause"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_widget_boxvi_right"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text="Pause 24h"
+                    android:textColor="#DCE4F2"
+                    android:textSize="11.5sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

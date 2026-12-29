@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <path android:pathData="M 112,0 H 400 Q 512,0 512,112 V 400 Q 512,512 400,512 H 112 Q 0,512 0,400 V 112 Q 0,0 112,0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="92"
+                android:centerY="72"
+                android:gradientRadius="420"
+                android:type="radial">
+                <item android:color="#172840" android:offset="0.0" />
+                <item android:color="#0B1018" android:offset="0.52" />
+                <item android:color="#06090F" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillAlpha="0.45"
+        android:fillColor="#101826"
+        android:pathData="M 136,44 H 376 Q 468,44 468,136 V 376 Q 468,468 376,468 H 136 Q 44,468 44,376 V 136 Q 44,44 136,44 Z" />
+    <!-- Bottom-left envelope frame + diagonal -->
+    <path
+        android:pathData="M 140.92,309.76 L 140.92,320.68 Q 140.92,339.16 159.4,339.16 L 191.07,339.16"
+        android:strokeColor="#EBF2FF"
+        android:strokeWidth="18.48"
+        android:strokeLineCap="butt"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M 145.12,334.96 L 224.08,256"
+        android:strokeColor="#EBF2FF"
+        android:strokeWidth="18.48"
+        android:strokeLineCap="butt" />
+    <!-- Right envelope frame + diagonals -->
+    <path
+        android:pathData="M 318.83,172 L 350.92,172 Q 369.4,172 369.4,190.48 L 369.4,320.68 Q 369.4,339.16 350.92,339.16 L 239.79,339.16"
+        android:strokeColor="#EBF2FF"
+        android:strokeWidth="18.48"
+        android:strokeLineCap="butt"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M 366.04,177.04 L 271.96,271.12"
+        android:strokeColor="#EBF2FF"
+        android:strokeWidth="18.48"
+        android:strokeLineCap="butt" />
+    <path
+        android:pathData="M 366.04,334.96 L 287.08,256"
+        android:strokeColor="#EBF2FF"
+        android:strokeWidth="18.48"
+        android:strokeLineCap="butt" />
+    <!-- Top-left accent frame + diagonal -->
+    <path
+        android:pathData="M 140.92,202.24 L 140.92,190.48 Q 140.92,172 159.4,172 L 270.11,172"
+        android:strokeColor="#398FE6"
+        android:strokeWidth="18.48"
+        android:strokeLineCap="butt"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M 145.12,177.04 L 228.36,260.28"
+        android:strokeColor="#398FE6"
+        android:strokeWidth="18.48"
+        android:strokeLineCap="butt" />
+    <!-- Left cut-out accent chevron (pre-clipped closed polygon, zero clip-path) -->
+    <path
+        android:fillColor="#398FE6"
+        android:pathData="M 131.68,203.92 L 134.85,200.75 L 190.11,256 L 134.85,311.25 L 131.68,308.08 L 131.68,288.29 L 163.97,256 L 131.68,223.71 Z" />
+    <!-- Crisp diagonal brand slash -->
+    <path
+        android:fillColor="#E30A17"
+        android:pathData="M 309.76,126.64 L 329.92,126.64 L 201.4,384.52 L 181.24,384.52 Z" />
+</vector>

@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Nythe</string>
+    <string name="widget_quick_label">Airlock Quick Forge</string>
+    <string name="widget_quick_desc">Pure AMOLED 2x1–4x2 instant alias forge with last-forged copy bar</string>
+    <string name="widget_pinned_label">Airlock Alias Deck</string>
+    <string name="widget_pinned_desc">Pure AMOLED Pinned, Recent, or All alias keycards with 1-tap copy and privacy mask</string>
+    <string name="widget_shield_label">Shield Pulse Telemetry</string>
+    <string name="widget_shield_desc">Pure AMOLED 2x2 / 4x2 live Mailx forwards, blocks, ratio bar, and 7-day sparkline</string>
+    <string name="widget_focus_label">Single Alias Focus Tile</string>
+    <string name="widget_focus_desc">Pin one favorite Mailx alias as an AMOLED keycard with instant Copy and Pause</string>
+    <string name="widget_strip_label">Minimal Command Strip</string>
+    <string name="widget_strip_desc">Razor-thin 4x1 AMOLED pill dock for Instant, Custom, Wildcard, and Search</string>
+    <string name="share_send_alias_label">Send From Nythe Alias</string>
+    <string name="process_text_nythe_label">Nythe</string>
+</resources>

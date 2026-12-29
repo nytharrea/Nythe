@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_shield_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_widget_amoled_card"
+    android:padding="13dp">
+
+    <!-- Locked / Signed-Out State -->
+    <LinearLayout
+        android:id="@+id/widget_shield_state_box"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_widget_amoled_well"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="12dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/widget_shield_state_icon"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:contentDescription="Status"
+            android:src="@drawable/ic_widget_lock"
+            android:tint="#60A5FA" />
+
+        <TextView
+            android:id="@+id/widget_shield_state_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:text="Shield Locked"
+            android:textColor="#F3F6FC"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widget_shield_state_sub"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:gravity="center"
+            android:text="Tap to unlock Nythe"
+            android:textColor="#96A0B4"
+            android:textSize="10.5sp" />
+    </LinearLayout>
+
+    <!-- 2x2 SQUARE SHIELD TILE -->
+    <LinearLayout
+        android:id="@+id/widget_shield_mode_2x2"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/widget_shield_2x2_header"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="7dp"
+                    android:layout_height="7dp"
+                    android:layout_marginEnd="5dp"
+                    android:contentDescription="Shield active"
+                    android:src="@drawable/ic_widget_dot"
+                    android:tint="#34D399" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="SHIELD"
+                    android:textColor="#34D399"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/widget_shield_2x2_period"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_widget_amoled_pill_btn"
+                android:fontFamily="monospace"
+                android:paddingHorizontal="7dp"
+                android:paddingVertical="2dp"
+                android:text="7D"
+                android:textColor="#96A0B4"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/widget_shield_2x2_metrics"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="8dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_widget_amoled_well"
+                android:gravity="center_vertical"
+                android:orientation="vertical"
+                android:paddingHorizontal="9dp"
+                android:paddingVertical="7dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Fwd"
+                    android:textColor="#96A0B4"
+                    android:textSize="10.5sp" />
+
+                <TextView
+                    android:id="@+id/widget_shield_2x2_fwd"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:maxLines="1"
+                    android:text="0"
+                    android:textColor="#34D399"
+                    android:textSize="19sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="7dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_widget_amoled_well"
+                android:gravity="center_vertical"
+                android:orientation="vertical"
+                android:paddingHorizontal="9dp"
+                android:paddingVertical="7dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Blocked"
+                    android:textColor="#96A0B4"
+                    android:textSize="10.5sp" />
+
+                <TextView
+                    android:id="@+id/widget_shield_2x2_blk"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:maxLines="1"
+                    android:text="0"
+                    android:textColor="#FBBF24"
+                    android:textSize="19sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/widget_shield_2x2_ratio"
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:layout_marginTop="8dp"
+            android:contentDescription="Delivery ratio"
+            android:scaleType="fitXY" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/widget_shield_2x2_footer"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:fontFamily="monospace"
+                android:maxLines="1"
+                android:text="0 aliases"
+                android:textColor="#96A0B4"
+                android:textSize="10.5sp" />
+
+            <TextView
+                android:id="@+id/widget_shield_2x2_new"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_widget_amoled_active_pill"
+                android:maxLines="1"
+                android:paddingHorizontal="9dp"
+                android:paddingVertical="4dp"
+                android:text="+ New"
+                android:textColor="#090C12"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 4x2 FULL TELEMETRY + 7-DAY SPARKLINE -->
+    <LinearLayout
+        android:id="@+id/widget_shield_mode_4x2"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="visible">
+
+        <LinearLayout
+            android:id="@+id/widget_shield_4x2_left"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="7dp"
+                    android:layout_height="7dp"
+                    android:layout_marginEnd="6dp"
+                    android:contentDescription="Shield active"
+                    android:src="@drawable/ic_widget_dot"
+                    android:tint="#34D399" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Shield Active"
+                    android:textColor="#F3F6FC"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/widget_shield_4x2_meta"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:fontFamily="monospace"
+                    android:maxLines="1"
+                    android:text="· 0 aliases"
+                    android:textColor="#96A0B4"
+                    android:textSize="10.5sp" />
+
+                <TextView
+                    android:id="@+id/widget_shield_4x2_period"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_widget_amoled_pill_btn"
+                    android:fontFamily="monospace"
+                    android:paddingHorizontal="7dp"
+                    android:paddingVertical="2dp"
+                    android:text="7D"
+                    android:textColor="#DCE4F2"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="bottom"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/widget_shield_4x2_fwd"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:maxLines="1"
+                    android:text="↗ 0"
+                    android:textColor="#34D399"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/widget_shield_4x2_blk"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:fontFamily="monospace"
+                    android:maxLines="1"
+                    android:text="⊘ 0"
+                    android:textColor="#FBBF24"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/widget_shield_4x2_sent"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:fontFamily="monospace"
+                    android:maxLines="1"
+                    android:text="↩ 0"
+                    android:textColor="#60A5FA"
+                    android:textSize="13.5sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/widget_shield_4x2_ratio"
+                android:layout_width="match_parent"
+                android:layout_height="6dp"
+                android:layout_marginTop="9dp"
+                android:contentDescription="Delivery ratio"
+                android:scaleType="fitXY" />
+
+            <TextView
+                android:id="@+id/widget_shield_4x2_sub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:ellipsize="end"
+                android:fontFamily="monospace"
+                android:maxLines="1"
+                android:text="Tap for Shield Telemetry ›"
+                android:textColor="#96A0B4"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- 7-Day Stacked Pill Sparkline Well -->
+        <FrameLayout
+            android:id="@+id/widget_shield_4x2_chart_well"
+            android:layout_width="126dp"
+            android:layout_height="78dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/bg_widget_amoled_well"
+            android:padding="7dp">
+
+            <ImageView
+                android:id="@+id/widget_shield_4x2_sparkline"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="7-day traffic sparkline"
+                android:scaleType="fitXY" />
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>

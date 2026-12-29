@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_pinned_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_widget_amoled_card"
+    android:orientation="vertical"
+    android:padding="13dp">
+
+    <!-- Header Row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/widget_header_brand"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/widget_header_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Pinned Aliases"
+                android:textColor="#F3F6FC"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/widget_header_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_widget_amoled_pill_btn"
+                android:fontFamily="monospace"
+                android:maxLines="1"
+                android:paddingHorizontal="7dp"
+                android:paddingVertical="2dp"
+                android:text="0"
+                android:textColor="#DCE4F2"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/widget_btn_privacy"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:background="@drawable/bg_widget_amoled_pill_btn"
+            android:contentDescription="Toggle privacy mask"
+            android:padding="6dp"
+            android:src="@drawable/ic_widget_eye"
+            android:tint="#96A0B4" />
+
+        <ImageView
+            android:id="@+id/widget_btn_config"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginStart="5dp"
+            android:background="@drawable/bg_widget_amoled_pill_btn"
+            android:contentDescription="Configure widget"
+            android:padding="6dp"
+            android:src="@drawable/ic_widget_tune"
+            android:tint="#96A0B4" />
+
+        <TextView
+            android:id="@+id/widget_btn_add"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:layout_marginStart="5dp"
+            android:background="@drawable/bg_widget_amoled_active_pill"
+            android:gravity="center"
+            android:maxLines="1"
+            android:paddingHorizontal="10dp"
+            android:text="+ New"
+            android:textColor="#090C12"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Locked / Signed-Out / Empty State -->
+    <LinearLayout
+        android:id="@+id/widget_state_box"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="10dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_widget_amoled_well"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="14dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/widget_state_icon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="Status"
+            android:src="@drawable/ic_widget_lock"
+            android:tint="#60A5FA" />
+
+        <TextView
+            android:id="@+id/widget_state_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="7dp"
+            android:gravity="center"
+            android:text="Locked · Unlock Nythe"
+            android:textColor="#F3F6FC"
+            android:textSize="12.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widget_state_subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:gravity="center"
+            android:text="App Lock hides aliases on the home screen"
+            android:textColor="#96A0B4"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- Scrollable Airlock Alias Deck -->
+    <ListView
+        android:id="@+id/widget_alias_list"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="10dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="7dp"
+        android:scrollbars="none" />
+</LinearLayout>
