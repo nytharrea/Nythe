@@ -47,7 +47,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="monospace"
                     android:maxLines="1"
-                    android:text="orders.prime55@mailx.net"
+                    android:text="example.shop@mailx.net"
                     android:textColor="#60A5FA"
                     android:textSize="11sp"
                     android:textStyle="bold" />

@@ -545,7 +545,7 @@ private fun MiniAliasDeckPreview(pinnedCount: Int) {
                     maxLines = 1,
                 )
                 Text(
-                    text = "dev.octocat9@nythe.dev",
+                    text = "example.cloud@mailx.net",
                     fontSize = 10.sp,
                     fontFamily = FontFamily.Monospace,
                     color = Color(0xFFC084FC),
@@ -637,7 +637,7 @@ private fun MiniSingleAliasPreview() {
                     .background(SheetWidgetEmerald),
             )
             Text(
-                text = "orders.prime55@mailx.net",
+                text = "example.shop@mailx.net",
                 fontSize = 10.5.sp,
                 fontFamily = FontFamily.Monospace,
                 color = SheetWidgetSky,
