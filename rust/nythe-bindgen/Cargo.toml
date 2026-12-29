@@ -1,0 +1,12 @@
+[package]
+name = "nythe-bindgen"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[package.metadata.uniffi]
+skip_parsing = true
+
+[dependencies]
+uniffi-bindgen-kotlin-jni.workspace = true

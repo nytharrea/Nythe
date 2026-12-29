@@ -1,0 +1,52 @@
+[workspace]
+resolver = "3"
+members = [
+    "nythe-domain",
+    "nythe-net",
+    "nythe-storage",
+    "nythe-engine",
+    "nythe-ffi",
+    "nythe-bindgen",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[workspace.dependencies]
+nythe-domain = { path = "nythe-domain" }
+nythe-net = { path = "nythe-net", default-features = false }
+nythe-storage = { path = "nythe-storage" }
+nythe-engine = { path = "nythe-engine", default-features = false }
+
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+reqwest = { version = "0.13.5", default-features = false, features = ["json", "http2", "gzip", "brotli", "rustls-no-provider"] }
+rustls = { version = "0.23.48", default-features = false, features = ["ring", "tls12", "std"] }
+webpki-roots = "1.0.12"
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+chacha20poly1305 = "0.11.0"
+ring = "0.17.14"
+zeroize = { version = "1.9.2", features = ["derive"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.157"
+chrono = { version = "0.4.45", features = ["serde"] }
+regex = { version = "1.13.2", default-features = false, features = ["std", "perf"] }
+url = "2.5.9"
+thiserror = "2.0.21"
+rand_core = { version = "0.9", features = ["os_rng"] }
+uniffi = { version = "0.33.0", default-features = false, features = ["tokio"] }
+uniffi-bindgen-kotlin-jni = "0.33.0"
+uniffi-bindgen-kotlin-jni-runtime = "0.33.0"
+
+# Dev / CI only (0 bytes in release APK)
+wiremock = "0.6.5"
+proptest = "1.12.0"
+tempfile = "3.20"
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "unwind"
+strip = "symbols"

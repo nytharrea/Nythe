@@ -1,0 +1,20 @@
+[package]
+name = "nythe-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[package.metadata.uniffi]
+skip_parsing = true
+
+[dependencies]
+chrono.workspace = true
+nythe-domain.workspace = true
+nythe-net.workspace = true
+nythe-storage.workspace = true
+tokio.workspace = true
+
+[features]
+default = ["self-updater"]
+self-updater = ["nythe-net/self-updater"]

@@ -1,0 +1,29 @@
+[package]
+name = "nythe-net"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[package.metadata.uniffi]
+skip_parsing = true
+
+[dependencies]
+nythe-domain.workspace = true
+reqwest.workspace = true
+rustls.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+url.workspace = true
+webpki-roots.workspace = true
+
+[features]
+default = ["self-updater"]
+self-updater = []
+test-http = []
+
+[dev-dependencies]
+nythe-net = { path = ".", features = ["test-http"] }
+tokio.workspace = true
+wiremock.workspace = true

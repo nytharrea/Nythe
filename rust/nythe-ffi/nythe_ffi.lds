@@ -1,0 +1,10 @@
+{
+    global:
+        JNI_OnLoad;
+        Java_dev_nythe_ffi_*;
+        Java_uniffi_*;
+        uniffi_*;
+        ffi_nythe_ffi_*;
+    local:
+        *;
+};

@@ -1,0 +1,25 @@
+[package]
+name = "nythe-ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+name = "nythe_ffi"
+
+[dependencies]
+nythe-domain.workspace = true
+nythe-engine.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+uniffi.workspace = true
+uniffi-bindgen-kotlin-jni-runtime.workspace = true
+
+[features]
+default = ["self-updater"]
+self-updater = ["nythe-engine/self-updater"]
+
+[build-dependencies]
+uniffi-bindgen-kotlin-jni.workspace = true
