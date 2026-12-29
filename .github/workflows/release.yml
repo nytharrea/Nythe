@@ -48,7 +48,8 @@ jobs:
       source_date_epoch: ${{ steps.prep.outputs.source_date_epoch }}
       is_dry_run: ${{ steps.prep.outputs.is_dry_run }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -153,6 +154,7 @@ jobs:
           cargo fmt --all -- --check
           cargo clippy --locked --workspace --all-targets -- -D warnings
           cargo test --locked --workspace
+          cargo test --locked -p nythe-ffi --lib
           cargo test --locked -p nythe-net --no-default-features
           cargo check --locked -p nythe-ffi --no-default-features
 
@@ -189,7 +191,8 @@ jobs:
             target: x86_64-linux-android
             check_16kb: true
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.plan.outputs.commit_sha }}
           persist-credentials: false
@@ -213,7 +216,7 @@ jobs:
       - name: Cache Android NDK
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ${{ env.ANDROID_HOME }}/ndk/30.0.16248370
+          path: /usr/local/lib/android/sdk/ndk/30.0.16248370
           key: android-ndk-30.0.16248370-v1
 
       - name: Ensure Android NDK
@@ -304,7 +307,8 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.plan.outputs.commit_sha }}
           persist-credentials: false
@@ -338,9 +342,9 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
-            ${{ env.ANDROID_HOME }}/platforms/android-37.1
-            ${{ env.ANDROID_HOME }}/build-tools/37.0.0
-            ${{ env.ANDROID_HOME }}/ndk/30.0.16248370
+            /usr/local/lib/android/sdk/platforms/android-37.1
+            /usr/local/lib/android/sdk/build-tools/37.0.0
+            /usr/local/lib/android/sdk/ndk/30.0.16248370
           key: android-sdk-37.1-bt-37.0.0-ndk-30.0.16248370-v1
 
       - name: Ensure Android SDK & NDK
@@ -424,7 +428,8 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.plan.outputs.commit_sha }}
           persist-credentials: false
@@ -469,8 +474,8 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
-            ${{ env.ANDROID_HOME }}/platforms/android-37.1
-            ${{ env.ANDROID_HOME }}/build-tools/37.0.0
+            /usr/local/lib/android/sdk/platforms/android-37.1
+            /usr/local/lib/android/sdk/build-tools/37.0.0
           key: android-sdk-37.1-bt-37.0.0-v1
 
       - name: Ensure Android SDK
@@ -696,9 +701,9 @@ jobs:
             rekor.sigstore.dev:443
             tuf-repo-cdn.sigstore.dev:443
             timestamp.sigstore.dev:443
-            cdn.sigstore.dev:443
 
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.plan.outputs.commit_sha }}
           fetch-depth: 0
@@ -964,6 +969,6 @@ jobs:
               echo "Dry-run mode: preserving ${name} (#${id}) for 1-day manual inspection."
               continue
             fi
-            gh api -X DELETE "repos/${REPO}/actions/runs/${RUN_ID}/artifacts/${id}"
+            gh api -X DELETE "repos/${REPO}/actions/artifacts/${id}"
             echo "Deleted temporary artifact ${name} (#${id})"
           done <<< "$ARTIFACTS"
