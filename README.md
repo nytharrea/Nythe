@@ -10,19 +10,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/nytharrea/Nythe/releases/latest"><img src="https://img.shields.io/github/v/release/nytharrea/Nythe?include_prereleases&style=flat-square&label=Release&logo=github&logoColor=white&color=1A56B0&labelColor=0B0C0F" alt="Latest Release" /></a>
-  <a href="https://github.com/nytharrea/Nythe/releases"><img src="https://img.shields.io/github/downloads/nytharrea/Nythe/total?style=flat-square&label=Downloads&color=059669&labelColor=0B0C0F" alt="Total Downloads" /></a>
-  <a href="https://github.com/nytharrea/Nythe/stargazers"><img src="https://img.shields.io/github/stars/nytharrea/Nythe?style=flat-square&label=Stars&color=D97706&labelColor=0B0C0F" alt="GitHub Stars" /></a>
-  <a href="https://github.com/nytharrea/Nythe/releases"><img src="https://img.shields.io/github/release-date-pre/nytharrea/Nythe?style=flat-square&label=Updated&color=0284C7&labelColor=0B0C0F" alt="Last Release Date" /></a>
-  <a href="https://github.com/nytharrea/Nythe/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/nytharrea/Nythe/build.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white&labelColor=0B0C0F" alt="Build Status" /></a>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white&labelColor=0B0C0F" alt="Android 8.0+" />
-  <a href="PRIVACY.md"><img src="https://img.shields.io/badge/Telemetry-Zero-059669?style=flat-square&labelColor=0B0C0F" alt="Zero Telemetry" /></a>
-  <a href="PRIVACY.md"><img src="https://img.shields.io/badge/Core-100%25%20Rust-EA580C?style=flat-square&labelColor=0B0C0F" alt="100% Rust Core" /></a>
-  <a href="https://obtainium.imranr.dev/"><img src="https://img.shields.io/badge/Updates-Obtainium%20Ready-38BDF8?style=flat-square&labelColor=0B0C0F" alt="Obtainium Ready" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-1A56B0?style=flat-square&labelColor=0B0C0F" alt="License: GPL-3.0-or-later" /></a>
+  <a href="https://github.com/nytharrea/Nythe/releases/latest"><img src="https://img.shields.io/github/v/release/nytharrea/Nythe?style=flat&label=Release&color=2563EB&labelColor=161B22" alt="Latest Release" /></a>
+  <a href="https://github.com/nytharrea/Nythe/releases"><img src="https://img.shields.io/github/downloads/nytharrea/Nythe/total?style=flat&label=Downloads&color=262C36&labelColor=161B22" alt="Total Downloads" /></a>
+  <img src="https://img.shields.io/badge/Android-8.0%2B-262C36?style=flat&labelColor=161B22" alt="Android 8.0+" />
+  <a href="PRIVACY.md"><img src="https://img.shields.io/badge/Privacy-Zero%20Telemetry-262C36?style=flat&labelColor=161B22" alt="Zero Telemetry" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-262C36?style=flat&labelColor=161B22" alt="License: GPL-3.0-or-later" /></a>
 </p>
 
 <p align="center">
@@ -60,7 +52,7 @@
   <img src="docs/screenshots/05-widgets-amoled.png" alt="5 AMOLED Widgets" title="5 AMOLED Widgets" width="150" />
   <img src="docs/screenshots/06-appearance-themes.png" alt="Themes &amp; Card Styles" title="Themes &amp; Card Styles" width="150" />
   <img src="docs/screenshots/07-security-applock.png" alt="Security &amp; App Lock" title="Security &amp; App Lock" width="150" />
-  <img src="docs/screenshots/08-aliases-light.png" alt="Aliases (Light Mode)" title="Aliases (Light Mode)" width="150" />
+  <img src="docs/screenshots/08-shield-telemetry.png" alt="Shield Telemetry &amp; 7-Day Activity" title="Shield Telemetry &amp; 7-Day Activity" width="150" />
 </p>
 
 ---
@@ -135,6 +127,21 @@
   &nbsp;Download &amp; Install
 </h2>
 
+<p align="center">
+  <a href="https://github.com/nytharrea/Nythe/releases/latest">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/download-github-dark.svg" />
+      <img src="docs/assets/badges/download-github-light.svg" alt="Download APK on GitHub Releases" height="48" />
+    </picture>
+  </a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22dev.nythe.app%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fnytharrea%2FNythe%22%2C%22author%22%3A%22nytharrea%22%2C%22name%22%3A%22Nythe%22%7D">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/badges/download-obtainium-dark.svg" />
+      <img src="docs/assets/badges/download-obtainium-light.svg" alt="Add Nythe to Obtainium for Automatic Updates" height="48" />
+    </picture>
+  </a>
+</p>
+
 Official signed APKs are published directly on **[GitHub Releases](https://github.com/nytharrea/Nythe/releases)** *(F-Droid metadata is ready in-repo for future F-Droid listing)*.
 
 | APK File | Recommended For |
@@ -142,12 +149,9 @@ Official signed APKs are published directly on **[GitHub Releases](https://githu
 | **`app-arm64-v8a-release.apk`** | Modern 64-bit Android phones *(smaller &amp; recommended for almost everyone)* |
 | **`app-universal-release.apk`** | All Android devices *(includes `arm64-v8a`, `armeabi-v7a`, and `x86_64`)* |
 
-1. Open **[GitHub Releases](https://github.com/nytharrea/Nythe/releases/latest)**.
+1. Tap **GitHub Releases** above (or **Add to Obtainium** for automatic updates).
 2. Download **`app-arm64-v8a-release.apk`** (or `app-universal-release.apk`).
 3. Tap the downloaded `.apk` file on your Android phone to install.
-
-> [!TIP]
-> **Automatic Updates with Obtainium:** Paste `https://github.com/nytharrea/Nythe` into **[Obtainium](https://obtainium.imranr.dev/)** to receive official signed updates automatically from GitHub Releases.
 
 ---
 

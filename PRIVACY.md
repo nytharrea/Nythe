@@ -10,17 +10,11 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Telemetry-Zero-059669?style=flat-square&labelColor=0B0C0F" alt="Zero Telemetry" />
-  <img src="https://img.shields.io/badge/Ads%20%26%20Trackers-None-059669?style=flat-square&labelColor=0B0C0F" alt="No Ads or Trackers" />
-  <img src="https://img.shields.io/badge/Vault%20v2-XChaCha20--Poly1305-1A56B0?style=flat-square&labelColor=0B0C0F" alt="Vault v2 XChaCha20-Poly1305" />
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Permissions-3%20Minimal-B45309?style=flat-square&logo=android&logoColor=white&labelColor=0B0C0F" alt="3 Minimal Permissions" />
-  <img src="https://img.shields.io/badge/Transport-TLS%201.3%20%C2%B7%20WebPKI-0284C7?style=flat-square&labelColor=0B0C0F" alt="TLS 1.3 WebPKI" />
-  <img src="https://img.shields.io/badge/Android%20Backup-Disabled-DC2626?style=flat-square&labelColor=0B0C0F" alt="allowBackup=false" />
-  <img src="https://img.shields.io/badge/Core-100%25%20Rust%20(forbid%20unsafe)-EA580C?style=flat-square&labelColor=0B0C0F" alt="100% Rust Core" />
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-1A56B0?style=flat-square&labelColor=0B0C0F" alt="GPLv3" /></a>
+  <img src="https://img.shields.io/badge/Telemetry-Zero-0F766E?style=flat&labelColor=161B22" alt="Zero Telemetry" />
+  <img src="https://img.shields.io/badge/Permissions-3%20Minimal-262C36?style=flat&labelColor=161B22" alt="3 Minimal Permissions" />
+  <img src="https://img.shields.io/badge/Vault%20v2-XChaCha20--Poly1305-262C36?style=flat&labelColor=161B22" alt="Vault v2 XChaCha20-Poly1305" />
+  <img src="https://img.shields.io/badge/Android%20Backup-Disabled-262C36?style=flat&labelColor=161B22" alt="allowBackup=false" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-262C36?style=flat&labelColor=161B22" alt="GPL-3.0" /></a>
 </p>
 
 <p align="center">
