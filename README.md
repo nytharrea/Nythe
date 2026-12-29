@@ -50,44 +50,18 @@
   &nbsp;Screenshots
 </h2>
 
-<table>
-  <tr>
-    <td align="center" width="25%">
-      <img src="docs/screenshots/01-aliases-amoled.png" alt="Aliases - AMOLED Dark" width="100%" /><br />
-      <sub><b>Aliases (AMOLED)</b></sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="docs/screenshots/02-alias-detail.png" alt="Alias Details and Reverse-Alias" width="100%" /><br />
-      <sub><b>Alias Details &amp; Send</b></sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="docs/screenshots/03-mail-hub.png" alt="Mail Hub, Domains and Stats" width="100%" /><br />
-      <sub><b>Mail Hub &amp; Domains</b></sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="docs/screenshots/04-rules-studio.png" alt="Automation Rules and Offline Dry-Run" width="100%" /><br />
-      <sub><b>Rules &amp; Dry-Run</b></sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="25%">
-      <img src="docs/screenshots/05-widgets-amoled.png" alt="5 Pure-AMOLED Home Screen Widgets" width="100%" /><br />
-      <sub><b>5 AMOLED Widgets</b></sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="docs/screenshots/06-appearance-themes.png" alt="Themes, Card Styles and App Icons" width="100%" /><br />
-      <sub><b>Themes &amp; Card Styles</b></sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="docs/screenshots/07-security-applock.png" alt="Security, Biometric App Lock and Vault v2" width="100%" /><br />
-      <sub><b>Security &amp; App Lock</b></sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="docs/screenshots/08-aliases-light.png" alt="Aliases - Light Mode" width="100%" /><br />
-      <sub><b>Aliases (Light Mode)</b></sub>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/screenshots/01-aliases-amoled.png" alt="Aliases (AMOLED)" title="Aliases (AMOLED)" width="150" />
+  <img src="docs/screenshots/02-alias-detail.png" alt="Alias Details &amp; Send" title="Alias Details &amp; Send" width="150" />
+  <img src="docs/screenshots/03-mail-hub.png" alt="Mail Hub &amp; Domains" title="Mail Hub &amp; Domains" width="150" />
+  <img src="docs/screenshots/04-rules-studio.png" alt="Rules &amp; Dry-Run" title="Rules &amp; Dry-Run" width="150" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/05-widgets-amoled.png" alt="5 AMOLED Widgets" title="5 AMOLED Widgets" width="150" />
+  <img src="docs/screenshots/06-appearance-themes.png" alt="Themes &amp; Card Styles" title="Themes &amp; Card Styles" width="150" />
+  <img src="docs/screenshots/07-security-applock.png" alt="Security &amp; App Lock" title="Security &amp; App Lock" width="150" />
+  <img src="docs/screenshots/08-aliases-light.png" alt="Aliases (Light Mode)" title="Aliases (Light Mode)" width="150" />
+</p>
 
 ---
 
