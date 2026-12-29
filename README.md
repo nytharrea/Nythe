@@ -203,7 +203,7 @@ Nythe is free and open-source software licensed under the **GNU General Public L
   &nbsp;Verify Official Downloads (SHA-256)
 </h2>
 
-Every official Nythe release is signed with the same **EC (`secp521r1`)** release certificate (`APK Signature Scheme v2 + v3`, `v1` disabled) and published alongside `SHA256SUMS.txt`, a CycloneDX 1.5 dependency inventory (`nythe-sbom.cdx.json`), and GitHub Build Provenance Attestations.
+Every official Nythe release is signed with the same release certificate and published alongside `SHA256SUMS.txt` and GitHub Build Provenance Attestations.
 
 **Official Signing Certificate SHA-256 Fingerprint:**
 ```text
