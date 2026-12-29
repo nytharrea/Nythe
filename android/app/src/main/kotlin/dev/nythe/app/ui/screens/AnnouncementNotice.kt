@@ -29,7 +29,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
@@ -70,8 +69,6 @@ import dev.nythe.ffi.FfiAnnouncement
 import dev.nythe.ffi.FfiNoticeBlock
 import dev.nythe.ffi.FfiNoticeBlockKind
 
-private const val PREFS_DISMISSED_NOTICES = "nythe_ui_dismissed"
-private const val KEY_DISMISSED_ANNOUNCEMENT = "dismissed_announcement_key"
 private val INLINE_HTTPS_REGEX = Regex("""https://[^\s)\]>,]+""")
 
 /**
@@ -79,17 +76,6 @@ private val INLINE_HTTPS_REGEX = Regex("""https://[^\s)\]>,]+""")
  */
 internal fun announcementFingerprint(title: String, body: String): String =
     "${title.trim()}|${body.trim().hashCode()}"
-
-internal fun loadDismissedAnnouncementKey(context: Context): String? =
-    context.getSharedPreferences(PREFS_DISMISSED_NOTICES, Context.MODE_PRIVATE)
-        .getString(KEY_DISMISSED_ANNOUNCEMENT, null)
-
-internal fun saveDismissedAnnouncementKey(context: Context, key: String) {
-    context.getSharedPreferences(PREFS_DISMISSED_NOTICES, Context.MODE_PRIVATE)
-        .edit()
-        .putString(KEY_DISMISSED_ANNOUNCEMENT, key)
-        .apply()
-}
 
 private fun extractHttpsHost(url: String): String? {
     if (!url.startsWith("https://")) return null
@@ -113,100 +99,6 @@ private fun openHttpsUrl(
         context.startActivity(intent)
     } catch (_: Throwable) {
         onShowMessage?.invoke("No browser found to open link")
-    }
-}
-
-/**
- * Sleek 1-line announcement strip shown on Aliases feed when an unread Mailx notice arrives.
- */
-@Composable
-internal fun CompactAnnouncementStrip(
-    announcement: FfiAnnouncement,
-    onRead: () -> Unit,
-    onDismiss: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val semanticColors = LocalNytheSemanticColors.current
-    val reducedMotion = LocalNytheReducedMotion.current
-    val interactionSource = remember { MutableInteractionSource() }
-    val pressed by interactionSource.collectIsPressedAsState()
-    val scale by animateFloatAsState(
-        targetValue = if (pressed && !reducedMotion) 0.985f else 1f,
-        animationSpec = NytheMotion.reflexSpring(reducedMotion),
-        label = "noticeStripScale",
-    )
-    val radius = 20.dp
-
-    Surface(
-        onClick = onRead,
-        interactionSource = interactionSource,
-        shape = RoundedCornerShape(radius),
-        color = Color.Transparent,
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(bottom = 10.dp)
-            .scale(scale),
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .nytheAtelierSurface(
-                    tokens = semanticColors.atelier,
-                    topRadius = radius,
-                    pressed = pressed,
-                    borderColor = semanticColors.warning.copy(alpha = 0.34f),
-                )
-                .padding(start = 12.dp, top = 8.dp, bottom = 8.dp, end = 6.dp),
-        ) {
-            Surface(
-                shape = CircleShape,
-                color = semanticColors.warningContainer,
-                modifier = Modifier.size(28.dp),
-            ) {
-                Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
-                    Icon(
-                        imageVector = NytheIcons.Campaign,
-                        contentDescription = null,
-                        tint = semanticColors.warning,
-                        modifier = Modifier.size(15.dp),
-                    )
-                }
-            }
-            Text(
-                text = announcement.title.ifBlank { announcement.excerpt.ifBlank { announcement.body } },
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
-            )
-            Surface(
-                shape = CircleShape,
-                color = semanticColors.warningContainer,
-            ) {
-                Text(
-                    text = "Read",
-                    style = MaterialTheme.typography.labelSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = semanticColors.warning,
-                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                )
-            }
-            IconButton(
-                onClick = onDismiss,
-                modifier = Modifier.size(28.dp),
-            ) {
-                Icon(
-                    imageVector = NytheIcons.Close,
-                    contentDescription = "Dismiss notice",
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(15.dp),
-                )
-            }
-        }
     }
 }
 
@@ -603,7 +495,6 @@ internal fun ServiceNoticesSheet(
 @Composable
 internal fun AnnouncementDetailDialog(
     announcement: FfiAnnouncement,
-    onDismissForever: (() -> Unit)?,
     onClose: () -> Unit,
     onMarkRead: ((String) -> Unit)? = null,
     onPrevNotice: (() -> Unit)? = null,
@@ -613,7 +504,6 @@ internal fun AnnouncementDetailDialog(
     val context = LocalContext.current
     val sheetState = rememberNytheModalSheetState()
     val semanticColors = LocalNytheSemanticColors.current
-    val hasValidLink = announcement.link.startsWith("https://")
     val hostLabel = remember(announcement.link) { extractHttpsHost(announcement.link) }
     val catTint = noticeCategoryTint(announcement.category, semanticColors)
 
@@ -713,151 +603,78 @@ internal fun AnnouncementDetailDialog(
                 }
             }
 
-            // Footer: Either Boxvi `[ ‹ Prev | mailx.net ↗ | Next › ]` or `[ Keep | Dismiss ]`
-            if (onDismissForever != null) {
-                if (hasValidLink) {
-                    Surface(
-                        onClick = { openHttpsUrl(context, announcement.link, onShowMessage) },
-                        shape = CircleShape,
-                        color = semanticColors.segBg,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(44.dp),
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.Center,
-                        ) {
-                            Text(
-                                text = "Open on ${hostLabel ?: "mailx.net"}",
-                                style = MaterialTheme.typography.labelLarge,
-                                fontWeight = FontWeight.SemiBold,
-                                color = semanticColors.segFg,
-                            )
-                            Spacer(Modifier.width(6.dp))
-                            Icon(
-                                imageVector = NytheIcons.NorthEast,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(14.dp),
-                            )
-                        }
+            // Footer: Boxvi `[ ‹ Prev | mailx.net ↗ | Next › ]`
+            val targetWebUrl = announcement.link.takeIf { it.startsWith("https://") } ?: "https://mailx.net"
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(46.dp),
+            ) {
+                Surface(
+                    onClick = { onPrevNotice?.invoke() },
+                    enabled = onPrevNotice != null,
+                    shape = RoundedCornerShape(topStart = 23.dp, bottomStart = 23.dp, topEnd = 10.dp, bottomEnd = 10.dp),
+                    color = semanticColors.segBg,
+                    modifier = Modifier
+                        .weight(0.85f)
+                        .fillMaxHeight(),
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Text(
+                            text = "‹ Prev",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = if (onPrevNotice != null) semanticColors.segFg else semanticColors.segFg.copy(alpha = 0.35f),
+                        )
                     }
                 }
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                Surface(
+                    onClick = { openHttpsUrl(context, targetWebUrl, onShowMessage) },
+                    shape = RoundedCornerShape(10.dp),
+                    color = semanticColors.segActiveBg,
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .height(46.dp),
+                        .weight(1.3f)
+                        .fillMaxHeight(),
                 ) {
-                    Surface(
-                        onClick = onClose,
-                        shape = RoundedCornerShape(topStart = 23.dp, bottomStart = 23.dp, topEnd = 10.dp, bottomEnd = 10.dp),
-                        color = semanticColors.segBg,
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight(),
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center,
+                        modifier = Modifier.padding(horizontal = 8.dp),
                     ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Text(
-                                text = "Keep",
-                                style = MaterialTheme.typography.labelLarge,
-                                fontWeight = FontWeight.SemiBold,
-                                color = semanticColors.segFg,
-                            )
-                        }
-                    }
-                    Surface(
-                        onClick = onDismissForever,
-                        shape = RoundedCornerShape(topStart = 10.dp, bottomStart = 10.dp, topEnd = 23.dp, bottomEnd = 23.dp),
-                        color = semanticColors.segActiveBg,
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight(),
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Text(
-                                text = "Dismiss",
-                                style = MaterialTheme.typography.labelLarge,
-                                fontWeight = FontWeight.Bold,
-                                color = semanticColors.segActiveFg,
-                            )
-                        }
+                        Text(
+                            text = hostLabel ?: "mailx.net",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = semanticColors.segActiveFg,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Spacer(Modifier.width(4.dp))
+                        Icon(
+                            imageVector = NytheIcons.NorthEast,
+                            contentDescription = null,
+                            tint = semanticColors.segActiveFg,
+                            modifier = Modifier.size(13.dp),
+                        )
                     }
                 }
-            } else {
-                val targetWebUrl = announcement.link.takeIf { it.startsWith("https://") } ?: "https://mailx.net"
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                Surface(
+                    onClick = { onNextNotice?.invoke() },
+                    enabled = onNextNotice != null,
+                    shape = RoundedCornerShape(topStart = 10.dp, bottomStart = 10.dp, topEnd = 23.dp, bottomEnd = 23.dp),
+                    color = semanticColors.segBg,
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .height(46.dp),
+                        .weight(0.85f)
+                        .fillMaxHeight(),
                 ) {
-                    Surface(
-                        onClick = { onPrevNotice?.invoke() },
-                        enabled = onPrevNotice != null,
-                        shape = RoundedCornerShape(topStart = 23.dp, bottomStart = 23.dp, topEnd = 10.dp, bottomEnd = 10.dp),
-                        color = semanticColors.segBg,
-                        modifier = Modifier
-                            .weight(0.85f)
-                            .fillMaxHeight(),
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Text(
-                                text = "‹ Prev",
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.SemiBold,
-                                color = if (onPrevNotice != null) semanticColors.segFg else semanticColors.segFg.copy(alpha = 0.35f),
-                            )
-                        }
-                    }
-                    Surface(
-                        onClick = { openHttpsUrl(context, targetWebUrl, onShowMessage) },
-                        shape = RoundedCornerShape(10.dp),
-                        color = semanticColors.segActiveBg,
-                        modifier = Modifier
-                            .weight(1.3f)
-                            .fillMaxHeight(),
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.Center,
-                            modifier = Modifier.padding(horizontal = 8.dp),
-                        ) {
-                            Text(
-                                text = hostLabel ?: "mailx.net",
-                                style = MaterialTheme.typography.labelLarge,
-                                fontWeight = FontWeight.Bold,
-                                color = semanticColors.segActiveFg,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            Spacer(Modifier.width(4.dp))
-                            Icon(
-                                imageVector = NytheIcons.NorthEast,
-                                contentDescription = null,
-                                tint = semanticColors.segActiveFg,
-                                modifier = Modifier.size(13.dp),
-                            )
-                        }
-                    }
-                    Surface(
-                        onClick = { onNextNotice?.invoke() },
-                        enabled = onNextNotice != null,
-                        shape = RoundedCornerShape(topStart = 10.dp, bottomStart = 10.dp, topEnd = 23.dp, bottomEnd = 23.dp),
-                        color = semanticColors.segBg,
-                        modifier = Modifier
-                            .weight(0.85f)
-                            .fillMaxHeight(),
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Text(
-                                text = "Next ›",
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.SemiBold,
-                                color = if (onNextNotice != null) semanticColors.segFg else semanticColors.segFg.copy(alpha = 0.35f),
-                            )
-                        }
+                    Box(contentAlignment = Alignment.Center) {
+                        Text(
+                            text = "Next ›",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = if (onNextNotice != null) semanticColors.segFg else semanticColors.segFg.copy(alpha = 0.35f),
+                        )
                     }
                 }
             }

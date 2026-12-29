@@ -131,7 +131,6 @@ import dev.nythe.ffi.FfiAliasFilter
 import dev.nythe.ffi.FfiAliasFormat
 import dev.nythe.ffi.FfiAliasRow
 import dev.nythe.ffi.FfiAliasSort
-import dev.nythe.ffi.FfiAnnouncement
 import dev.nythe.ffi.FfiAppIconChoice
 import dev.nythe.ffi.FfiAppSnapshot
 import dev.nythe.ffi.FfiAppTab
@@ -299,36 +298,6 @@ fun MainShellScreen(
     val bulkCount = state.selectedBulkIds.size
     val inBulkMode = bulkCount > 0 && state.activeTab == FfiAppTab.ALIASES
     val isFullWeb = state.sessionKind == FfiSessionKind.FULL_WEB
-
-    val anyModalSheetOpen = showCreateAliasSheet ||
-        sendSheetAlias != null ||
-        pauseSheetAlias != null ||
-        showBulkPauseSheet ||
-        showBulkDeleteSheet ||
-        showThemeSheet ||
-        showQuickTileSheet ||
-        showMailxSettingsSheet ||
-        showAliasAlertsSheet ||
-        showCsvTransferSheet ||
-        showTrackersReportSheet ||
-        showAboutSheet ||
-        (BuildConfig.SELF_UPDATER_ENABLED && (showUpdateSheet || state.updateCheck != null)) ||
-        showSubscriptionSheet ||
-        showNoticesSheet ||
-        readingNoticeId != null ||
-        showSignOutConfirm
-
-    val canvasDepthScale by animateFloatAsState(
-        targetValue = if (anyModalSheetOpen && !reducedMotion) 0.962f else 1f,
-        animationSpec = NytheMotion.spatialSpring(reducedMotion),
-        label = "modalDepthScale",
-    )
-    val canvasDepthRadius by animateDpAsState(
-        targetValue = if (anyModalSheetOpen && !reducedMotion) 26.dp else 0.dp,
-        animationSpec = tween(durationMillis = if (reducedMotion) 110 else 240),
-        label = "modalDepthRadius",
-    )
-    val safeDepthRadius = canvasDepthRadius.coerceAtLeast(0.dp)
 
     LaunchedEffect(pendingTrackersReport) {
         val reportLink = pendingTrackersReport?.trim().orEmpty()
@@ -530,19 +499,10 @@ fun MainShellScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black),
+            .background(MaterialTheme.colorScheme.background),
     ) {
         BoxWithConstraints(
-            modifier = Modifier
-                .fillMaxSize()
-                .scale(canvasDepthScale)
-                .then(
-                    if (safeDepthRadius > 0.dp) {
-                        Modifier.clip(RoundedCornerShape(safeDepthRadius))
-                    } else {
-                        Modifier
-                    },
-                ),
+            modifier = Modifier.fillMaxSize(),
         ) {
             val isWideScreen = maxWidth >= 600.dp
             val dockHighlightTab = if (state.activeTab == FfiAppTab.STATS) FfiAppTab.ALIASES else state.activeTab
@@ -899,7 +859,6 @@ fun MainShellScreen(
         if (activeNotice != null) {
             AnnouncementDetailDialog(
                 announcement = activeNotice,
-                onDismissForever = null,
                 onMarkRead = { id -> onCommand(FfiCommand.MarkNoticeRead(id)) },
                 onPrevNotice = if (idx > 0) {
                     { readingNoticeId = state.announcements[idx - 1].id }
@@ -1422,25 +1381,12 @@ private fun AliasesTab(
 ) {
     val semanticColors = LocalNytheSemanticColors.current
     val reducedMotion = LocalNytheReducedMotion.current
-    val context = LocalContext.current
     val selectedBulkSet = remember(state.selectedBulkIds) { state.selectedBulkIds.toSet() }
     val isFullWeb = state.sessionKind == FfiSessionKind.FULL_WEB
-    var dismissedAnnouncementKey by remember(context) {
-        mutableStateOf(loadDismissedAnnouncementKey(context))
-    }
-    var readingAnnouncement by remember { mutableStateOf<FfiAnnouncement?>(null) }
     var searchOpen by remember { mutableStateOf(state.searchQuery.isNotEmpty()) }
     var searchFocused by remember { mutableStateOf(false) }
     var showSortMenu by remember { mutableStateOf(false) }
     var showPrivacyMaskWarning by remember { mutableStateOf(false) }
-
-    val topAnnouncement = state.announcements.firstOrNull()
-    val announcementKey = topAnnouncement?.let { announcementFingerprint(it.title, it.body) }
-
-    fun dismissAnnouncement(key: String) {
-        dismissedAnnouncementKey = key
-        saveDismissedAnnouncementKey(context, key)
-    }
 
     val searchFieldState = rememberTextFieldState(initialText = state.searchQuery)
 
@@ -2025,27 +1971,6 @@ private fun AliasesTab(
                     }
                 }
             }
-        }
-
-        // 2. Dismissible Mailx Service Notice Strip
-        if (topAnnouncement != null && dismissedAnnouncementKey != announcementKey) {
-            CompactAnnouncementStrip(
-                announcement = topAnnouncement,
-                onRead = { readingAnnouncement = topAnnouncement },
-                onDismiss = { announcementKey?.let(::dismissAnnouncement) },
-            )
-        }
-
-        readingAnnouncement?.let { notice ->
-            AnnouncementDetailDialog(
-                announcement = notice,
-                onDismissForever = {
-                    dismissAnnouncement(announcementFingerprint(notice.title, notice.body))
-                    readingAnnouncement = null
-                },
-                onClose = { readingAnnouncement = null },
-                onShowMessage = onShowMessage,
-            )
         }
 
         if (state.sessionKind == FfiSessionKind.ACCESS_KEY_API) {
