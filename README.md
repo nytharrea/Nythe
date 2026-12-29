@@ -5,22 +5,24 @@
 <h1 align="center">Nythe</h1>
 
 <p align="center">
-  <strong>A fast, private, modern Android client for <a href="https://mailx.net">IVPN Mailx</a> email aliases.</strong><br />
-  <sub>Create aliases in one tap, send &amp; reply privately, organize with rules and AMOLED widgets — with zero ads and zero tracking.</sub>
+  <strong>An unofficial, open-source Android client for <a href="https://mailx.net">IVPN Mailx</a>.</strong><br />
+  <sub>Manage your email aliases effortlessly — no ads, no tracking.</sub>
 </p>
 
 <p align="center">
-  <a href="https://github.com/nytharrea/Nythe/releases/latest"><img src="https://img.shields.io/github/v/release/nytharrea/Nythe?include_prereleases&style=for-the-badge&label=Release&logo=github&logoColor=white&color=1A56B0&labelColor=0B0C0F" alt="Latest Release" /></a>
-  <a href="https://github.com/nytharrea/Nythe/releases"><img src="https://img.shields.io/github/downloads/nytharrea/Nythe/total?style=for-the-badge&label=Downloads&logo=android&logoColor=white&color=059669&labelColor=0B0C0F" alt="Total Downloads" /></a>
-  <a href="https://github.com/nytharrea/Nythe/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/nytharrea/Nythe/build.yml?branch=main&style=for-the-badge&label=CI&logo=githubactions&logoColor=white&labelColor=0B0C0F" alt="Build Status" /></a>
+  <a href="https://github.com/nytharrea/Nythe/releases/latest"><img src="https://img.shields.io/github/v/release/nytharrea/Nythe?include_prereleases&style=flat-square&label=Release&logo=github&logoColor=white&color=1A56B0&labelColor=0B0C0F" alt="Latest Release" /></a>
+  <a href="https://github.com/nytharrea/Nythe/releases"><img src="https://img.shields.io/github/downloads/nytharrea/Nythe/total?style=flat-square&label=Downloads&color=059669&labelColor=0B0C0F" alt="Total Downloads" /></a>
+  <a href="https://github.com/nytharrea/Nythe/stargazers"><img src="https://img.shields.io/github/stars/nytharrea/Nythe?style=flat-square&label=Stars&color=D97706&labelColor=0B0C0F" alt="GitHub Stars" /></a>
+  <a href="https://github.com/nytharrea/Nythe/releases"><img src="https://img.shields.io/github/release-date-pre/nytharrea/Nythe?style=flat-square&label=Updated&color=0284C7&labelColor=0B0C0F" alt="Last Release Date" /></a>
+  <a href="https://github.com/nytharrea/Nythe/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/nytharrea/Nythe/build.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white&labelColor=0B0C0F" alt="Build Status" /></a>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white&labelColor=0B0C0F" alt="Android 8.0+" />
-  <a href="PRIVACY.md"><img src="https://img.shields.io/badge/Telemetry-Zero-059669?style=flat-square&logo=shield&logoColor=white&labelColor=0B0C0F" alt="Zero Telemetry" /></a>
-  <a href="PRIVACY.md"><img src="https://img.shields.io/badge/Core-100%25%20Rust-F74C00?style=flat-square&logo=rust&logoColor=white&labelColor=0B0C0F" alt="100% Rust Core" /></a>
-  <a href="https://obtainium.imranr.dev/"><img src="https://img.shields.io/badge/Updates-Obtainium%20Ready-60A5FA?style=flat-square&logo=googleplay&logoColor=white&labelColor=0B0C0F" alt="Obtainium Ready" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-1A56B0?style=flat-square&logo=gnu&logoColor=white&labelColor=0B0C0F" alt="License: GPL-3.0-or-later" /></a>
+  <a href="PRIVACY.md"><img src="https://img.shields.io/badge/Telemetry-Zero-059669?style=flat-square&labelColor=0B0C0F" alt="Zero Telemetry" /></a>
+  <a href="PRIVACY.md"><img src="https://img.shields.io/badge/Core-100%25%20Rust-EA580C?style=flat-square&labelColor=0B0C0F" alt="100% Rust Core" /></a>
+  <a href="https://obtainium.imranr.dev/"><img src="https://img.shields.io/badge/Updates-Obtainium%20Ready-38BDF8?style=flat-square&labelColor=0B0C0F" alt="Obtainium Ready" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-1A56B0?style=flat-square&labelColor=0B0C0F" alt="License: GPL-3.0-or-later" /></a>
 </p>
 
 <p align="center">
@@ -34,12 +36,8 @@
 
 ---
 
-> [!IMPORTANT]
-> **Unofficial Community Client**
->
-> **Nythe is NOT an official IVPN or Mailx application** and is not affiliated with, endorsed by, or sponsored by IVPN or Mailx (`mailx.net`).
->
-> You need an existing [Mailx](https://mailx.net) account or your own self-hosted Mailx server to sign in. Nythe never creates accounts or handles payments — it simply gives you a fast, comfortable way to manage your email aliases on Android. See [NOTICE](NOTICE) and [Mailx Terms of Service](https://mailx.net/tos).
+> [!NOTE]
+> Nythe is an independent project and is not affiliated with, endorsed by, or sponsored by IVPN or Mailx (`mailx.net`). Signing in requires an existing [Mailx](https://mailx.net) account or your own self-hosted server. See [NOTICE](NOTICE) and [Mailx Terms of Service](https://mailx.net/tos).
 
 ---
 
