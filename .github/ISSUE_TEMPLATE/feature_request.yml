@@ -1,0 +1,32 @@
+name: Feature Request
+description: Suggest a new feature, usability improvement, or widget idea for Nythe
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before requesting a feature, please note that Nythe is an unofficial client for the [ivpn/mailx](https://github.com/ivpn/mailx) API — server-side capabilities depend on what the Mailx API supports.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the workflow or frustration you are experiencing.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: How should this look or behave in Nythe?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Additional Context or Screenshots
+      description: Optional mockups, references, or Mailx API endpoint links.
+    validations:
+      required: false

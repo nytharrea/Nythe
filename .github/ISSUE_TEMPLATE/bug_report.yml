@@ -1,0 +1,64 @@
+name: Bug Report
+description: Report a crash, visual glitch, or unexpected behavior in Nythe
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Privacy Reminder:** Never paste personal email addresses, passwords, 2FA secrets, session cookies, or Mailx API Access Keys in public issues. For security vulnerabilities, use **Private Vulnerability Reporting** in the Security tab instead.
+
+  - type: input
+    id: version
+    attributes:
+      label: Nythe Version
+      description: Found under Settings → About Nythe
+      placeholder: "e.g. v1.0.0-rc.1"
+    validations:
+      required: true
+
+  - type: input
+    id: android
+    attributes:
+      label: Android Version & Device
+      placeholder: "e.g. Android 15 · Pixel 9 / Galaxy S24"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: server
+    attributes:
+      label: Server & Sign-In Mode
+      options:
+        - Official Mailx (mailx.net) — Email & Password
+        - Official Mailx (mailx.net) — API Access Key
+        - Self-Hosted Mailx Server — Email & Password
+        - Self-Hosted Mailx Server — API Access Key
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clearly describe the bug and what you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open Aliases tab
+        2. Tap '...'
+        3. Observe '...'
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: privacy_check
+    attributes:
+      label: Privacy Check
+      options:
+        - label: I have redacted any private email addresses, tokens, or API keys from this report and screenshots.
+          required: true

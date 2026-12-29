@@ -1,0 +1,19 @@
+# Deterministic, F-Droid reproducible static ART Baseline Profile for Nythe cold-start and hot Compose UI paths.
+HSPLdev/nythe/app/NytheApplication;->onCreate()V
+HSPLdev/nythe/app/MainActivity;->onCreate(Landroid/os/Bundle;)V
+HSPLdev/nythe/app/MainActivity;->onStart()V
+HSPLdev/nythe/app/bridge/NytheAppContainer;->**(**)**
+HSPLdev/nythe/app/bridge/NytheViewModel;->**(**)**
+HSPLdev/nythe/app/bridge/KeystoreDekManager;->**(**)**
+HSPLdev/nythe/app/ui/theme/NytheThemeKt;->**(**)**
+HSPLdev/nythe/app/ui/theme/NytheTokens;->**(**)**
+HSPLdev/nythe/app/ui/components/NytheExpressiveComponentsKt;->**(**)**
+HSPLdev/nythe/app/ui/screens/MainShellScreenKt;->**(**)**
+HSPLdev/nythe/app/ui/screens/AliasCardRenderersKt;->**(**)**
+HSPLdev/nythe/app/ui/screens/AliasDetailScreenKt;->**(**)**
+HSPLdev/nythe/app/ui/screens/SignInScreenKt;->**(**)**
+HSPLdev/nythe/app/ui/screens/StatsScreenKt;->**(**)**
+HSPLdev/nythe/ffi/NytheEngineHandle;->**(**)**
+Ldev/nythe/ffi/FfiAppSnapshot;
+Ldev/nythe/ffi/FfiAliasRow;
+Ldev/nythe/ffi/FfiUiPrefs;

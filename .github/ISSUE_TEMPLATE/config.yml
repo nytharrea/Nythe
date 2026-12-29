@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a Security Vulnerability (Private)
+    url: https://github.com/nytharrea/Nythe/security/advisories/new
+    about: Privately report security or privacy vulnerabilities without exposing them publicly.
+  - name: IVPN Mailx Server Issues
+    url: https://github.com/ivpn/mailx/issues
+    about: For Mailx backend, account, billing, or email delivery issues unrelated to the Nythe Android client.

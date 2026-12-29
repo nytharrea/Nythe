@@ -1,0 +1,214 @@
+name: Build & Test
+run-name: "${{ github.event_name == 'pull_request' && format('PR #{0} · Build & Test', github.event.pull_request.number) || 'Build & Test' }}"
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "android/**"
+      - "rust/nythe-*/**"
+      - "rust/Cargo.lock"
+      - "rust/.cargo/**"
+      - "rust/deny.toml"
+      - "rust-toolchain.toml"
+      - "scripts/**"
+      - ".github/workflows/**"
+  pull_request:
+    paths:
+      - "android/**"
+      - "rust/nythe-*/**"
+      - "rust/Cargo.lock"
+      - "rust/.cargo/**"
+      - "rust/deny.toml"
+      - "rust-toolchain.toml"
+      - "scripts/**"
+      - ".github/workflows/**"
+
+permissions: {}
+
+concurrency:
+  group: "build-${{ github.workflow }}-${{ github.ref }}"
+  cancel-in-progress: true
+
+env:
+  GIT_DEFAULT_HASH: sha256
+
+jobs:
+  rust-checks:
+    name: Rust & Security Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check API contract (108 routes)
+        run: python3 scripts/sync_mailx_contract.py --check
+
+      - name: Setup pinned Rust toolchain
+        run: |
+          rustup show active-toolchain >/dev/null
+          rustc --version
+          cargo --version
+
+      - name: Cache Rust host build
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: "rust -> target"
+          shared-key: "rust-host"
+
+      - name: Check formatting & Clippy
+        working-directory: rust
+        run: |
+          cargo fmt --all -- --check
+          cargo clippy --locked --workspace --all-targets -- -D warnings
+
+      - name: Run Rust & F-Droid tests
+        working-directory: rust
+        run: |
+          cargo test --locked --workspace
+          cargo test --locked -p nythe-net --no-default-features
+          cargo check --locked -p nythe-ffi --no-default-features
+
+      - name: Install security audit tools
+        uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2.91.5
+        with:
+          tool: cargo-deny,cargo-audit,zizmor
+
+      - name: Audit Rust dependencies & GitHub workflows
+        run: |
+          set -euo pipefail
+          cargo deny --manifest-path rust/Cargo.toml check licenses bans sources
+          cargo audit --file rust/Cargo.lock
+          zizmor --offline --no-progress .github/workflows/
+
+  android-build:
+    name: Android Build (arm64)
+    runs-on: ubuntu-latest
+    needs: rust-checks
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Java
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Setup Gradle cache
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      - name: Setup pinned Rust toolchain
+        run: |
+          rustup show active-toolchain >/dev/null
+          rustc --version
+
+      - name: Cache Rust arm64 build
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: "rust -> target"
+          shared-key: "rust-android-ci-arm64"
+
+      - name: Install cargo-ndk
+        uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2.91.5
+        with:
+          tool: cargo-ndk@4.1.2
+
+      - name: Cache Android SDK & NDK
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ${{ env.ANDROID_HOME }}/platforms/android-37.1
+            ${{ env.ANDROID_HOME }}/build-tools/37.0.0
+            ${{ env.ANDROID_HOME }}/ndk/30.0.16248370
+          key: android-sdk-37.1-bt-37.0.0-ndk-30.0.16248370-v1
+
+      - name: Ensure Android SDK & NDK
+        run: |
+          set -euo pipefail
+          PKGS=()
+          [[ -d "$ANDROID_HOME/platforms/android-37.1" ]] || PKGS+=("platforms;android-37.1")
+          [[ -d "$ANDROID_HOME/build-tools/37.0.0" ]] || PKGS+=("build-tools;37.0.0")
+          [[ -d "$ANDROID_HOME/ndk/30.0.16248370" ]] || PKGS+=("ndk;30.0.16248370")
+          if [[ "${#PKGS[@]}" -gt 0 ]]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "${PKGS[@]}"
+          fi
+
+      - name: Generate UniFFI Kotlin bindings
+        working-directory: rust
+        run: cargo run --locked -p nythe-bindgen -- bindings src:nythe-ffi ../android/app/src/main/kotlin
+
+      - name: Build native library (arm64-v8a, thin LTO)
+        working-directory: rust
+        env:
+          CARGO_PROFILE_RELEASE_LTO: thin
+          CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "4"
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/30.0.16248370"
+          export ANDROID_NDK_ROOT="$ANDROID_NDK_HOME"
+          cargo ndk --platform 26 \
+            -t arm64-v8a \
+            -o ../android/app/src/main/jniLibs \
+            build -p nythe-ffi --release --locked
+
+      - name: Verify 16 KB ELF alignment & JNI export surface
+        run: |
+          set -euo pipefail
+          SO="android/app/src/main/jniLibs/arm64-v8a/libnythe_ffi.so"
+          readelf -Wl "$SO" | awk '/LOAD/ { if ($NF != "0x4000" && $NF != "0x10000") { print "Bad alignment: " $NF; exit 1 } }'
+
+          LLVM_NM="$ANDROID_HOME/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-nm"
+          EXPORTS=$("$LLVM_NM" -D --defined-only "$SO" | awk '{print $3}')
+          COUNT=$(printf '%s\n' "$EXPORTS" | grep -c . || true)
+          echo "arm64-v8a: ${COUNT} dynamic exports"
+          if [[ "$COUNT" -lt 20 || "$COUNT" -gt 30 ]]; then
+            echo "::error::Unexpected dynamic export count (${COUNT}) in ${SO}"
+            exit 1
+          fi
+          if printf '%s\n' "$EXPORTS" | grep -q 'sqlite3_'; then
+            echo "::error::Leaked sqlite3 symbols in ${SO}"
+            exit 1
+          fi
+          UNEXPECTED=$(printf '%s\n' "$EXPORTS" | grep -vE '^(JNI_OnLoad|Java_dev_nythe_ffi_|Java_uniffi_|uniffi_|ffi_nythe_ffi_|__aeabi_)' || true)
+          if [[ -n "$UNEXPECTED" ]]; then
+            echo "::error::Unexpected exported symbols in ${SO}:"
+            printf '%s\n' "$UNEXPECTED"
+            exit 1
+          fi
+
+      - name: Run WCAG unit tests & assemble debug APK
+        working-directory: android
+        run: |
+          chmod +x ./gradlew
+          ./gradlew testGithubDebugUnitTest assembleGithubDebug --no-daemon
+
+      - name: Verify manifest hardening & permission allowlist
+        run: |
+          set -euo pipefail
+          AAPT2="$ANDROID_HOME/build-tools/37.0.0/aapt2"
+          mapfile -t APKS < <(find android/app/build/outputs/apk/github/debug -name '*arm64-v8a*.apk' | sort)
+          APK="${APKS[0]:-}"
+          test -f "$APK"
+
+          DUMP=$("$AAPT2" dump xmltree "$APK" --file AndroidManifest.xml)
+          echo "$DUMP" | grep -q 'allowBackup.*=false'
+          echo "$DUMP" | grep -q 'fullBackupContent.*=false'
+          echo "$DUMP" | grep -q 'usesCleartextTraffic.*=false'
+
+          PERMS=$("$AAPT2" dump permissions "$APK" | sed -n "s/^uses-permission: name='\([^']*\)'.*/\1/p")
+          BAD_PERMS=$(printf '%s\n' "$PERMS" | grep -vE '^(android\.permission\.INTERNET|android\.permission\.POST_NOTIFICATIONS|android\.permission\.USE_BIOMETRIC|dev\.nythe\.app(\.debug)?\.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION)$' || true)
+          if [[ -n "$BAD_PERMS" ]]; then
+            echo "::error::Unexpected Android permissions detected:"
+            printf '%s\n' "$BAD_PERMS"
+            exit 1
+          fi
+          echo "Manifest hardening & permission allowlist verified."

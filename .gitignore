@@ -1,0 +1,44 @@
+# Git / OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+*.iml
+__pycache__/
+*.py[cod]
+
+# Secrets & Keystores (NEVER commit signing keys!)
+*.jks
+*.p12
+*.pfx
+*.keystore
+*.b64
+*.bin
+local.properties
+keystore.properties
+
+# Rust
+/rust/target/
+**/target/
+
+# Android / Gradle
+/android/.gradle/
+/android/.kotlin/
+/android/build/
+/android/app/build/
+/android/captures/
+/android/.cxx/
+/android/app/src/main/jniLibs/
+# Generated UniFFI bindings are regenerated deterministically in CI
+/android/app/src/main/kotlin/uniffi/
+/android/app/src/main/kotlin/dev/nythe/ffi/
+
+# Scratch / Release outputs
+/dist/
+*.apk
+*.aab
+*.idsig
+SHA256SUMS.txt
+*.attestation.json

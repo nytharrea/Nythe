@@ -1,0 +1,17 @@
+Nythe is a fast, zero-telemetry, open-source Android client for managing your IVPN Mailx email aliases.
+
+Unofficial Client Notice: Nythe is NOT an official IVPN or Mailx application and is not affiliated with or endorsed by IVPN. You need an existing Mailx account or self-hosted Mailx server to sign in.
+
+Key Features:
+• One-tap alias creation, pinning, pausing, bulk actions, 8-color local labels, 6 card styles, and instant local search
+• Send & reply privately from any alias using Mailx reverse-alias addressing (with wildcard support) and encrypted local contacts
+• Custom domains with 3-axis DNS setup guide and live DNS verification
+• Multiple verified recipients with OpenPGP public key encryption support
+• Automation rules engine with live conflict warnings and offline dry-run simulator
+• Sender & domain blocklist, delivery logs inspector with raw SMTP log viewer, offline tracker report decoder, and opt-in alias activity alerts
+• Formula-safe CSV export and custom-domain bulk import via Android SAF
+• TOTP 2FA setup, scoped API access keys, registered passkey management, and 2-step account deletion
+• Native Biometric/PIN app lock, screenshot protection (FLAG_SECURE), Vault v2 (HKDF-SHA256 + HMAC blinded primary keys + XChaCha20-Poly1305 SQLite)
+• 4 theme modes (AMOLED, Dark, Light, System), 6 palettes, 4 adaptive icons, Quick Settings tile, launcher shortcuts, ProcessText integration, and 5 pure-AMOLED home-screen widgets
+
+Built with a 100% Rust core (UniFFI) and Material 3 Jetpack Compose. Requires INTERNET (plus optional POST_NOTIFICATIONS for activity alerts and USE_BIOMETRIC for App Lock) — zero ads, zero trackers, zero analytics. Licensed under GNU GPL-3.0-or-later.

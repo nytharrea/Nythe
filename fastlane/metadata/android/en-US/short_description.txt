@@ -1,0 +1,1 @@
+Unofficial privacy-first Android client for IVPN Mailx email aliases
