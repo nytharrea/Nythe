@@ -2,7 +2,7 @@
 
 All notable user-facing changes to **Nythe** are documented in this file.
 
-## [1.0.0-rc.1] - 2026-12-29
+## [1.0.0] - 2026-12-29
 
 ### New Features
 - **Widgets:** Add 5 pure-AMOLED home-screen widgets with encrypted cache, Quick Settings tile, launcher shortcuts, ProcessText, and opt-in activity alerts
@@ -11,6 +11,11 @@ All notable user-facing changes to **Nythe** are documented in this file.
 - **Custom Domains:** Add Mail Hub with 3-axis custom domain DNS setup, multi-recipient OpenPGP support, and sender blocklist
 - **Send From Alias:** Add private Send From Alias reverse-alias composer with wildcard prefix support and encrypted on-device contacts
 - **Aliases:** Launch 100% Rust core for IVPN Mailx with 108-route API coverage, instant search, smart filters, bulk actions, and 8-color local labels
+
+### Bug Fixes
+- **Widgets:** Use clean example.* placeholder addresses in widget previews
+- **Interface:** Add dock clearance in Stats, keep modal backdrop stationary, and remove Aliases notice banner
+- **Announcements:** Parse Mailx HTML headings, dates, and rule regexes without Unicode tables in release builds
 
 ### Security & Privacy
 - **Vault:** Harden local storage with Vault v2 (HKDF-SHA256, HMAC-blinded keys, XChaCha20-Poly1305 SQLite), native Biometric/PIN App Lock, FLAG_SECURE, and TOTP 2FA

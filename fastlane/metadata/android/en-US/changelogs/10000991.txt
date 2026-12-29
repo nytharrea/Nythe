@@ -1,0 +1,5 @@
+• Widgets: Use clean example.* placeholder addresses in widget previews
+• Interface: Add dock clearance in Stats, keep modal backdrop stationary, and remove Aliases notice banner
+• Announcements: Parse Mailx HTML headings, dates, and rule regexes without Unicode tables in release builds
+• Themes & Icons: Introduce Material 3 Expressive UI with 4 theme modes, 6 palettes, 6 alias card styles, 4 adaptive icons, and spring motion
+• And more improvements.
