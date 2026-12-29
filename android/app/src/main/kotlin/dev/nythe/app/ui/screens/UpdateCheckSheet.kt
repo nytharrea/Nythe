@@ -414,16 +414,58 @@ fun UpdateCheckSheet(
     }
 }
 
-private fun parseChangelogHighlights(raw: String): List<String> {
-    return raw.lines()
-        .map { it.trim() }
-        .filter { it.isNotBlank() && !it.startsWith("#") }
-        .map { line ->
-            line.removePrefix("- ")
-                .removePrefix("* ")
-                .removePrefix("• ")
-                .trim()
+private val MD_LINK_RE = Regex("""\[([^\]]+)]\([^)]+\)""")
+private val MD_BOLD_RE = Regex("""\*\*([^*]+)\*\*""")
+private val MD_ITALIC_STAR_RE = Regex("""\*([^*]+)\*""")
+private val MD_ITALIC_UNDER_RE = Regex("""(?<!\w)_([^_]+)_(?!\w)""")
+private val MD_CODE_RE = Regex("""`([^`]+)`""")
+private val HTML_TAG_RE = Regex("""<[^>]+>""")
+private val DATE_ONLY_LINE_RE = Regex("""^[^\p{L}\p{N}]*\d{4}-\d{2}-\d{2}[^\p{L}\p{N}]*$""")
+
+internal fun parseChangelogHighlights(raw: String): List<String> {
+    val result = mutableListOf<String>()
+    var inCodeBlock = false
+    for (rawLine in raw.lines()) {
+        val line = rawLine.trim()
+        if (line.startsWith("```")) {
+            inCodeBlock = !inCodeBlock
+            continue
         }
-        .filter { it.isNotBlank() }
-        .take(12)
+        if (inCodeBlock) continue
+        // Stop before release-note footers (horizontal rules, download tables, HTML <details>, compare links)
+        if (line == "---" || line == "***" || line == "___" ||
+            line.startsWith("<details", ignoreCase = true) ||
+            line.contains("Download Guide", ignoreCase = true) ||
+            line.contains("Full Changelog:", ignoreCase = true)
+        ) {
+            break
+        }
+        if (line.isBlank() ||
+            line.startsWith("#") ||
+            line.startsWith("|") ||
+            line.startsWith(">") ||
+            line.startsWith("<")
+        ) {
+            continue
+        }
+        val stripped = line
+            .removePrefix("- ")
+            .removePrefix("* ")
+            .removePrefix("• ")
+            .let { MD_LINK_RE.replace(it, "$1") }
+            .let { MD_BOLD_RE.replace(it, "$1") }
+            .let { MD_ITALIC_STAR_RE.replace(it, "$1") }
+            .let { MD_ITALIC_UNDER_RE.replace(it, "$1") }
+            .let { MD_CODE_RE.replace(it, "$1") }
+            .let { HTML_TAG_RE.replace(it, "") }
+            .replace("&amp;", "&")
+            .replace("&lt;", "<")
+            .replace("&gt;", ">")
+            .replace("&quot;", "\"")
+            .trim()
+        if (stripped.isBlank() || DATE_ONLY_LINE_RE.matches(stripped)) continue
+        result += stripped
+        if (result.size >= 12) break
+    }
+    return result
 }

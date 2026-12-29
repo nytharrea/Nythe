@@ -521,6 +521,11 @@ def main() -> int:
         help="Print clean user-facing Release Notes markdown for TAG",
     )
     group.add_argument(
+        "--app-changelog",
+        metavar="TAG",
+        help="Print clean plain-text release highlights for in-app update.json",
+    )
+    group.add_argument(
         "--write-fastlane-changelog",
         metavar="TAG",
         help="Write <=500-char Fastlane changelogs for universal & arm64 versionCodes",
@@ -538,6 +543,10 @@ def main() -> int:
 
     if args.release_notes:
         print(render_release_notes(args.release_notes), end="")
+        return 0
+
+    if args.app_changelog:
+        print(render_fastlane_changelog(args.app_changelog, max_chars=2000), end="")
         return 0
 
     if args.write_fastlane_changelog:
