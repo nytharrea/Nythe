@@ -643,7 +643,7 @@ pub fn validate_rule_limits(
                 )));
             }
             if matches!(cond.match_mode.as_str(), "regex" | "not_regex")
-                && Regex::new(trimmed).is_err()
+                && compile_rule_regex(trimmed).is_err()
             {
                 return Err(ValidationError::RuleLimitExceeded(format!(
                     "invalid regular expression: {trimmed}"
@@ -752,6 +752,90 @@ pub fn check_rule_conflicts(draft: &RuleDraft) -> Vec<String> {
     warnings
 }
 
+/// Normalizes ASCII Perl shorthand classes (`\d`, `\s`, `\w`) and leading `(?i)` so
+/// user rule regexes still compile and run cleanly in release builds where `regex`
+/// disables Unicode tables (`default-features = false, features = ["std", "perf"]`).
+fn normalize_ascii_rule_pattern(pattern: &str) -> (String, bool) {
+    let mut rest = pattern;
+    let mut case_insensitive = false;
+    if let Some(stripped) = rest.strip_prefix("(?i)") {
+        rest = stripped;
+        case_insensitive = true;
+    } else if let Some(stripped) = rest.strip_prefix("(?is)") {
+        rest = stripped;
+        case_insensitive = true;
+    }
+
+    let mut out = String::with_capacity(rest.len());
+    let mut chars = rest.chars().peekable();
+    let mut in_class = false;
+    while let Some(ch) = chars.next() {
+        if ch == '\\' {
+            match chars.peek().copied() {
+                Some('d') => {
+                    chars.next();
+                    out.push_str(if in_class { "0-9" } else { "[0-9]" });
+                }
+                Some('D') => {
+                    chars.next();
+                    out.push_str(if in_class { "^0-9" } else { "[^0-9]" });
+                }
+                Some('s') => {
+                    chars.next();
+                    out.push_str(if in_class { " \t\n\r" } else { "[ \t\n\r]" });
+                }
+                Some('S') => {
+                    chars.next();
+                    out.push_str(if in_class { "^ \t\n\r" } else { "[^ \t\n\r]" });
+                }
+                Some('w') => {
+                    chars.next();
+                    out.push_str(if in_class {
+                        "0-9A-Za-z_"
+                    } else {
+                        "[0-9A-Za-z_]"
+                    });
+                }
+                Some('W') => {
+                    chars.next();
+                    out.push_str(if in_class {
+                        "^0-9A-Za-z_"
+                    } else {
+                        "[^0-9A-Za-z_]"
+                    });
+                }
+                Some(next) => {
+                    chars.next();
+                    out.push('\\');
+                    out.push(next);
+                }
+                None => out.push('\\'),
+            }
+        } else {
+            if ch == '[' && !in_class {
+                in_class = true;
+            } else if ch == ']' && in_class {
+                in_class = false;
+            }
+            out.push(ch);
+        }
+    }
+
+    if case_insensitive {
+        (out.to_ascii_lowercase(), true)
+    } else {
+        (out, false)
+    }
+}
+
+fn compile_rule_regex(pattern: &str) -> Result<(Regex, bool), regex::Error> {
+    if let Ok(re) = Regex::new(pattern) {
+        return Ok((re, false));
+    }
+    let (normalized, ci) = normalize_ascii_rule_pattern(pattern);
+    Regex::new(&normalized).map(|re| (re, ci))
+}
+
 fn eval_string_match(haystack: &str, match_mode: &str, values: &[String]) -> bool {
     let h_lower = haystack.to_ascii_lowercase();
     let (positive_mode, negated) = match match_mode {
@@ -775,8 +859,14 @@ fn eval_string_match(haystack: &str, match_mode: &str, values: &[String]) -> boo
             "contains" => h_lower.contains(&n_lower),
             "starts_with" => h_lower.starts_with(&n_lower),
             "ends_with" => h_lower.ends_with(&n_lower),
-            "regex" => Regex::new(needle)
-                .map(|re| re.is_match(haystack))
+            "regex" => compile_rule_regex(needle)
+                .map(|(re, ci)| {
+                    if ci {
+                        re.is_match(&h_lower)
+                    } else {
+                        re.is_match(haystack)
+                    }
+                })
                 .unwrap_or(false),
             _ => false,
         }
@@ -902,6 +992,9 @@ pub fn sanitize_announcement_html(html: &str) -> String {
 /// Parses a Mailx announcement into structured, XSS-free blocks (`Heading`, `Paragraph`, `Bullet`,
 /// whitelisted `https://` `Link`), extracts trailing `- YYYY-MM-DD` dates into formatted pills,
 /// and computes a deterministic stable ID for local read/unread persistence.
+///
+/// All regex patterns intentionally avoid Unicode Perl/case shorthands (`\s`, `\d`, `(?i)`) so
+/// they compile identically in lean Android release builds (`regex` without `unicode-*` tables).
 pub fn parse_announcement_notice(raw_title: &str, raw_html: &str, raw_link: &str) -> ParsedNotice {
     static DATE_SUFFIX_RE: OnceLock<Option<Regex>> = OnceLock::new();
     static BLOCK_TOKEN_RE: OnceLock<Option<Regex>> = OnceLock::new();
@@ -909,7 +1002,10 @@ pub fn parse_announcement_notice(raw_title: &str, raw_html: &str, raw_link: &str
 
     let clean_raw_title = raw_title.trim();
     let (title, date_label) = DATE_SUFFIX_RE
-        .get_or_init(|| Regex::new(r"^(.*?)\s*[-–—]\s*(\d{4}-\d{2}-\d{2})\s*$").ok())
+        .get_or_init(|| {
+            Regex::new(r"^(.*?)[ \t\r\n]*[-–—][ \t\r\n]*([0-9]{4}-[0-9]{2}-[0-9]{2})[ \t\r\n]*$")
+                .ok()
+        })
         .as_ref()
         .and_then(|re| re.captures(clean_raw_title))
         .map(|caps| {
@@ -935,12 +1031,15 @@ pub fn parse_announcement_notice(raw_title: &str, raw_html: &str, raw_link: &str
 
     let token_re = BLOCK_TOKEN_RE.get_or_init(|| {
         Regex::new(
-            r"(?is)<(h[1-4]|li|p|div)(?:\s[^>]*)?>(.*?)</(?:h[1-4]|li|p|div)>|<a\s+[^>]*href=['\x22]([^'\x22]+)['\x22][^>]*>(.*?)</a>",
+            r"(?s)<([hH][1-6]|[lL][iI]|[pP])(?:[ \t\r\n][^>]*)?>(.*?)</(?:[hH][1-6]|[lL][iI]|[pP])>|<[aA][ \t\r\n]+[^>]*[hH][rR][eE][fF]=['\x22]([^'\x22]+)['\x22][^>]*>(.*?)</[aA]>",
         )
         .ok()
     });
     let href_re = HREF_RE.get_or_init(|| {
-        Regex::new(r"(?is)<a\s+[^>]*href=['\x22]([^'\x22]+)['\x22][^>]*>(.*?)</a>").ok()
+        Regex::new(
+            r"(?s)<[aA][ \t\r\n]+[^>]*[hH][rR][eE][fF]=['\x22]([^'\x22]+)['\x22][^>]*>(.*?)</[aA]>",
+        )
+        .ok()
     });
 
     let mut blocks: Vec<NoticeBlock> = Vec::new();
@@ -951,6 +1050,7 @@ pub fn parse_announcement_notice(raw_title: &str, raw_html: &str, raw_link: &str
                 let inner = caps.get(2).map(|m| m.as_str()).unwrap_or("");
                 // Check if a paragraph starts with a standalone <strong>Heading</strong>
                 let trimmed_inner = inner.trim();
+                let trimmed_lower = trimmed_inner.to_ascii_lowercase();
                 let text = sanitize_announcement_html(trimmed_inner);
                 if text.is_empty() {
                     continue;
@@ -959,9 +1059,9 @@ pub fn parse_announcement_notice(raw_title: &str, raw_html: &str, raw_link: &str
                     NoticeBlockKind::Heading
                 } else if tag_lower == "li" {
                     NoticeBlockKind::Bullet
-                } else if (trimmed_inner.starts_with("<strong>")
-                    || trimmed_inner.starts_with("<b>"))
-                    && (trimmed_inner.ends_with("</strong>") || trimmed_inner.ends_with("</b>"))
+                } else if (trimmed_lower.starts_with("<strong>")
+                    || trimmed_lower.starts_with("<b>"))
+                    && (trimmed_lower.ends_with("</strong>") || trimmed_lower.ends_with("</b>"))
                     && text.chars().count() <= 80
                 {
                     NoticeBlockKind::Heading

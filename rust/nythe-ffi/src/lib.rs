@@ -2531,3 +2531,101 @@ impl From<FfiCommand> for EngineCommand {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use nythe_domain::{
+        NoticeBlockKind, Rule, RuleAction, RuleCondition, RuleDraft, RuleDryRunInput,
+        evaluate_rules_dry_run, parse_announcement_notice, validate_rule_limits,
+    };
+
+    /// Runs specifically under `nythe-ffi`'s lean release dependency tree (`regex` without
+    /// `unicode-*` tables) to guard against release-only regex failures.
+    #[test]
+    fn release_regex_parses_live_mailx_announcement_and_wrapper_divs() {
+        let parsed = parse_announcement_notice(
+            "New in Mailx: custom rules, blocklist, alias pausing and tracker blocking - 2026-11-11",
+            "<div><p>Our recent update to Mailx is a major one. Details:</p><h3>Custom rules and blocklist</h3><p>You can now set up rules.</p><h3>Pause aliases</h3><p>Pause an alias for hours or days.</p><ul><li>Bullet item one</li></ul><p>Release notes: <a href=\"https://github.com/ivpn/mailx/releases/tag/1.15.0\">1.15.0</a></p></div>",
+            "",
+        );
+        assert_eq!(
+            parsed.title,
+            "New in Mailx: custom rules, blocklist, alias pausing and tracker blocking"
+        );
+        assert_eq!(parsed.date_label, "Nov 11, 2026");
+        assert_eq!(parsed.category, "Privacy & Security");
+        let headings: Vec<&str> = parsed
+            .blocks
+            .iter()
+            .filter(|b| b.kind == NoticeBlockKind::Heading)
+            .map(|b| b.text.as_str())
+            .collect();
+        assert_eq!(
+            headings,
+            vec!["Custom rules and blocklist", "Pause aliases"]
+        );
+        assert!(
+            parsed
+                .blocks
+                .iter()
+                .any(|b| b.kind == NoticeBlockKind::Bullet && b.text == "Bullet item one")
+        );
+        assert!(parsed.blocks.iter().any(|b| b.kind == NoticeBlockKind::Link
+            && b.url == "https://github.com/ivpn/mailx/releases/tag/1.15.0"));
+    }
+
+    #[test]
+    fn release_regex_supports_ascii_shorthands_in_automation_rules() {
+        let draft = RuleDraft {
+            name: "Invoice match".into(),
+            operator: "AND".into(),
+            forwards: true,
+            replies: false,
+            sends: false,
+            conditions: vec![RuleCondition {
+                cond_type: "subject".into(),
+                match_mode: "regex".into(),
+                values: vec![r"(?i)invoice\s+#\d+".into()],
+            }],
+            actions: vec![RuleAction {
+                action_type: "hide_banner".into(),
+                value: String::new(),
+            }],
+        };
+        validate_rule_limits(&draft, 0).expect("regex draft must validate without unicode tables");
+
+        let rule = Rule {
+            id: "r1".into(),
+            name: draft.name,
+            order: 0,
+            operator: "AND".into(),
+            conditions: draft.conditions,
+            actions: draft.actions,
+            forwards: true,
+            replies: false,
+            sends: false,
+            active: true,
+            applied: 0,
+            last_applied_at: None,
+            invalid_recipients: false,
+        };
+        let dry = evaluate_rules_dry_run(
+            &[rule],
+            &RuleDryRunInput {
+                sender: "billing@example.org".into(),
+                sender_name: "Billing".into(),
+                subject: "INVOICE  #4821".into(),
+                alias: "example@mailx.net".into(),
+                alias_description: String::new(),
+                destination: String::new(),
+                direction: "forward".into(),
+                is_mailing_list: false,
+                has_attachments: false,
+                alias_is_wildcard: false,
+            },
+        );
+        assert_eq!(dry.len(), 1);
+        assert!(dry[0].matched);
+        assert_eq!(dry[0].rule_id, "r1");
+    }
+}
