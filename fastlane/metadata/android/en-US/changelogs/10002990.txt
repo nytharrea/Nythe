@@ -1,0 +1,1 @@
+• Updates: Emit clean plain-text update.json changelog, sanitize UpdateCheckSheet, and clear CI cache warnings

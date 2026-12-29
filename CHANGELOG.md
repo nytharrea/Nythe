@@ -2,6 +2,15 @@
 
 All notable user-facing changes to **Nythe** are documented in this file.
 
+## [1.0.2] - 2026-12-29
+
+### Bug Fixes
+- **Updates:** Emit clean plain-text update.json changelog, sanitize UpdateCheckSheet, and clear CI cache warnings
+
+## [1.0.1] - 2026-12-29
+
+- Stability and maintenance improvements for `v1.0.1`.
+
 ## [1.0.0] - 2026-12-29
 
 ### New Features
