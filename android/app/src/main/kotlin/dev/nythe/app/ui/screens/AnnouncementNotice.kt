@@ -30,7 +30,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -64,7 +63,6 @@ import dev.nythe.app.ui.components.nytheAtelierSurface
 import dev.nythe.app.ui.icons.NytheIcons
 import dev.nythe.app.ui.theme.LocalNytheReducedMotion
 import dev.nythe.app.ui.theme.LocalNytheSemanticColors
-import dev.nythe.app.ui.theme.NytheTokens
 import dev.nythe.ffi.FfiAnnouncement
 import dev.nythe.ffi.FfiNoticeBlock
 import dev.nythe.ffi.FfiNoticeBlockKind
@@ -137,14 +135,9 @@ internal fun ServiceNoticesSheet(
         }
     }
 
-    ModalBottomSheet(
+    NytheModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        shape = RoundedCornerShape(
-            topStart = NytheTokens.SheetRadius,
-            topEnd = NytheTokens.SheetRadius,
-        ),
-        containerColor = semanticColors.atelier.sheetBg,
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -513,14 +506,9 @@ internal fun AnnouncementDetailDialog(
         }
     }
 
-    ModalBottomSheet(
+    NytheModalBottomSheet(
         onDismissRequest = onClose,
         sheetState = sheetState,
-        shape = RoundedCornerShape(
-            topStart = NytheTokens.SheetRadius,
-            topEnd = NytheTokens.SheetRadius,
-        ),
-        containerColor = semanticColors.atelier.sheetBg,
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(16.dp),

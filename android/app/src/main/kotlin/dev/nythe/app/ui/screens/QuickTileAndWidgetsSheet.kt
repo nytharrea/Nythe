@@ -29,7 +29,6 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -54,7 +53,6 @@ import dev.nythe.app.ui.components.NytheSectionHeader
 import dev.nythe.app.ui.components.NytheSheetHeader
 import dev.nythe.app.ui.icons.NytheIcons
 import dev.nythe.app.ui.theme.LocalNytheSemanticColors
-import dev.nythe.app.ui.theme.NytheTokens
 import dev.nythe.ffi.FfiAppSnapshot
 
 private val SheetWidgetSurface = Color(0xFF0B0D12)
@@ -128,11 +126,9 @@ fun QuickTileAndWidgetsSheet(
         onShowMessage("Pull down Quick Settings → Edit → drag \"New Alias\" tile")
     }
 
-    ModalBottomSheet(
+    NytheModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        shape = RoundedCornerShape(topStart = NytheTokens.SheetRadius, topEnd = NytheTokens.SheetRadius),
-        containerColor = semanticColors.atelier.sheetBg,
     ) {
         Column(
             modifier = Modifier

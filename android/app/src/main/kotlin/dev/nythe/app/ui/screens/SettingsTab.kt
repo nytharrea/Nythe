@@ -35,7 +35,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -687,11 +686,9 @@ internal fun SubscriptionDetailSheet(
         state.visibleAliases.count { it.wildcard && !it.deleted }
     }
 
-    ModalBottomSheet(
+    NytheModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = semanticColors.atelier.sheetBg,
-        shape = RoundedCornerShape(topStart = NytheTokens.SheetRadius, topEnd = NytheTokens.SheetRadius),
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(14.dp),

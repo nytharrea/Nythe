@@ -18,7 +18,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -99,11 +98,9 @@ fun PauseDurationSheet(
 
     val matchingPresetId = PAUSE_PRESETS.firstOrNull { it.amount == amount && it.unit == unit }?.id ?: ""
 
-    ModalBottomSheet(
+    NytheModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = semanticColors.atelier.sheetBg,
-        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(14.dp),

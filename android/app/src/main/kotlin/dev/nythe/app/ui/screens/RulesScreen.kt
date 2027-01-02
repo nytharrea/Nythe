@@ -34,7 +34,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -1302,11 +1301,9 @@ private fun RuleEditorSheet(
     }
     val liveWarnings = remember(liveDraft) { previewRuleConflicts(liveDraft) }
 
-    ModalBottomSheet(
+    NytheModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        shape = RoundedCornerShape(topStart = NytheTokens.SheetRadius, topEnd = NytheTokens.SheetRadius),
-        containerColor = semanticColors.atelier.sheetBg,
     ) {
         Column(
             modifier = Modifier
@@ -1950,11 +1947,9 @@ private fun GroupedOptionPickerSheet(
     val sheetState = rememberNytheModalSheetState()
     val semanticColors = LocalNytheSemanticColors.current
 
-    ModalBottomSheet(
+    NytheModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        shape = RoundedCornerShape(topStart = NytheTokens.SheetRadius, topEnd = NytheTokens.SheetRadius),
-        containerColor = semanticColors.atelier.sheetBg,
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -2058,11 +2053,9 @@ private fun RuleDryRunSheet(
         state.visibleAliases.filter { !it.deleted }.take(5)
     }
 
-    ModalBottomSheet(
+    NytheModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        shape = RoundedCornerShape(topStart = NytheTokens.SheetRadius, topEnd = NytheTokens.SheetRadius),
-        containerColor = semanticColors.atelier.sheetBg,
     ) {
         Column(
             modifier = Modifier

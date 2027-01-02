@@ -1,9 +1,15 @@
 package dev.nythe.app
 
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.only
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.SheetValue
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
+import dev.nythe.app.ui.screens.NYTHE_MODAL_SHEET_CONTENT_INSET_SIDES
 import dev.nythe.app.ui.screens.NYTHE_MODAL_SHEET_ENABLED_VALUES
+import dev.nythe.app.ui.screens.NYTHE_MODAL_SHEET_TOP_INSET_SIDES
 import dev.nythe.app.ui.screens.announcementFingerprint
 import dev.nythe.app.ui.screens.parseChangelogHighlights
 import org.junit.Assert.assertEquals
@@ -104,5 +110,23 @@ class NytheUiRegressionTest {
             ),
             parseChangelogHighlights(plain),
         )
+    }
+
+    @Test
+    fun modalSheetInsetsExcludeTopFromContentWindowInsets() {
+        val density = Density(1f)
+        val raw = WindowInsets(left = 12, top = 96, right = 12, bottom = 48)
+
+        val outerTop = raw.only(NYTHE_MODAL_SHEET_TOP_INSET_SIDES)
+        assertEquals(96, outerTop.getTop(density))
+        assertEquals(0, outerTop.getBottom(density))
+        assertEquals(0, outerTop.getLeft(density, LayoutDirection.Ltr))
+        assertEquals(0, outerTop.getRight(density, LayoutDirection.Ltr))
+
+        val innerContent = raw.only(NYTHE_MODAL_SHEET_CONTENT_INSET_SIDES)
+        assertEquals(0, innerContent.getTop(density))
+        assertEquals(48, innerContent.getBottom(density))
+        assertEquals(0, innerContent.getLeft(density, LayoutDirection.Ltr))
+        assertEquals(0, innerContent.getRight(density, LayoutDirection.Ltr))
     }
 }

@@ -55,7 +55,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -105,7 +104,6 @@ import dev.nythe.app.ui.components.nytheAtelierSurface
 import dev.nythe.app.ui.icons.NytheIcons
 import dev.nythe.app.ui.theme.LocalNytheReducedMotion
 import dev.nythe.app.ui.theme.LocalNytheSemanticColors
-import dev.nythe.app.ui.theme.NytheTokens
 import dev.nythe.ffi.FfiAppSnapshot
 import dev.nythe.ffi.FfiAuthMode
 import dev.nythe.ffi.FfiCommand
@@ -1087,11 +1085,9 @@ fun SignInScreen(
         val sheetState = rememberNytheModalSheetState()
         val testUrl = if (draftCustom) draftUrl.trim() else DEFAULT_MAILX_SERVER
 
-        ModalBottomSheet(
+        NytheModalBottomSheet(
             onDismissRequest = { showServerSheet = false },
             sheetState = sheetState,
-            shape = RoundedCornerShape(topStart = NytheTokens.SheetRadius, topEnd = NytheTokens.SheetRadius),
-            containerColor = semanticColors.atelier.sheetBg,
         ) {
             Column(
                 verticalArrangement = Arrangement.spacedBy(16.dp),
