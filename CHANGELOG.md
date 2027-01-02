@@ -2,6 +2,11 @@
 
 All notable user-facing changes to **Nythe** are documented in this file.
 
+## [1.0.3] - 2027-01-02
+
+### Bug Fixes
+- **Interface:** Prevent Material 3 ModalBottomSheet vertical jitter on nested scroll
+
 ## [1.0.2] - 2026-12-29
 
 ### Bug Fixes

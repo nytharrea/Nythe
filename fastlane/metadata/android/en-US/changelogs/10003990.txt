@@ -1,0 +1,1 @@
+• Interface: Prevent Material 3 ModalBottomSheet vertical jitter on nested scroll
