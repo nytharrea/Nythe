@@ -713,7 +713,7 @@ jobs:
         env:
           NYTHE_KEYSTORE_B64: ${{ secrets.NYTHE_KEYSTORE_B64 }}
           NYTHE_KEYSTORE_PASSWORD: ${{ secrets.NYTHE_KEYSTORE_PASSWORD }}
-          NYTHE_KEY_ALIAS: ${{ secrets.NYTHE_KEY_ALIAS }}
+          NYTHE_KEY_ALIAS: ${{ vars.NYTHE_KEY_ALIAS || 'nythe' }}
         run: |
           set -euo pipefail
           mkdir -p dist/publish
